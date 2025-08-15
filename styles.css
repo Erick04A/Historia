@@ -1,0 +1,1065 @@
+.ornamento {
+    width: 200px;
+    height: 30px;
+    margin: 30px auto;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 30"><path d="M10 15 Q50 5 100 15 Q150 25 190 15" stroke="%23654321" stroke-width="2" fill="none"/><circle cx="100" cy="15" r="3" fill="%238B4513"/><circle cx="50" cy="12" r="2" fill="%23654321"/><circle cx="150" cy="18" r="2" fill="%23654321"/></svg>') center/contain no-repeat;
+    opacity: 0.8;
+}
+
+.firma {
+    text-align: right;
+    font-style: italic;
+    font-size: 16px;
+    color: #8B4513;
+    margin-top: 60px;
+    margin-right: 40px;
+    opacity: 0;
+    animation: fadeInSignature 2s ease forwards;
+    animation-delay: 10s;
+    position: relative;
+    z-index: 10;
+}
+
+@keyframes fadeInSignature {
+    to { opacity: 1; }
+}
+
+.sello-cera.clicked {
+    animation: selloDissolve 1s ease forwards;
+}
+
+@keyframes selloDissolve {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+        opacity: 0.5;
+        transform: translate(-50%, -50%) scale(1.3);
+        filter: blur(2px);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.7);
+        pointer-events: none;
+        filter: blur(4px);
+    }
+}
+
+@keyframes caerParticula {
+    0% {
+        transform: translateY(-10px) translateX(0) rotate(0deg);
+        opacity: 0.8;
+    }
+    50% {
+        opacity: 0.4;
+    }
+    100% {
+        transform: translateY(calc(100vh + 20px)) translateX(50px) rotate(360deg);
+        opacity: 0;
+    }
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #2c1810 0%, #1a0f08 50%, #0d0704 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Cinzel', serif;
+    overflow-x: hidden;
+    padding: 20px;
+}
+
+.pergamino-container {
+    position: relative;
+    width: 100%;
+    max-width: 850px;
+    min-height: 1000px;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(139, 69, 19, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(160, 82, 45, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 60% 40%, rgba(101, 67, 33, 0.15) 0%, transparent 40%),
+        linear-gradient(45deg, #f4e4bc 0%, #e6d7b8 25%, #d4c5a0 50%, #c9ba96 75%, #bfb08a 100%);
+    border-radius: 15px;
+    box-shadow: 
+        0 0 60px rgba(0, 0, 0, 0.9),
+        inset 0 0 120px rgba(139, 69, 19, 0.1),
+        inset 0 0 60px rgba(160, 82, 45, 0.1);
+    position: relative;
+    overflow: hidden;
+    transform: perspective(1000px) rotateX(2deg);
+}
+
+.pergamino-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 15% 25%, rgba(101, 67, 33, 0.4) 2px, transparent 2px),
+        radial-gradient(circle at 85% 75%, rgba(139, 69, 19, 0.3) 1px, transparent 1px),
+        radial-gradient(circle at 45% 60%, rgba(160, 82, 45, 0.2) 1.5px, transparent 1.5px),
+        radial-gradient(circle at 70% 20%, rgba(101, 67, 33, 0.3) 1px, transparent 1px),
+        radial-gradient(circle at 30% 80%, rgba(139, 69, 19, 0.2) 1px, transparent 1px);
+    background-size: 80px 80px, 120px 120px, 60px 60px, 100px 100px, 90px 90px;
+    pointer-events: none;
+}
+
+.pergamino-border {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    right: 15px;
+    bottom: 15px;
+    border: 3px solid #8b4513;
+    border-radius: 10px;
+    box-shadow: 
+        inset 0 0 25px rgba(101, 67, 33, 0.4),
+        0 0 15px rgba(139, 69, 19, 0.6);
+}
+
+.pergamino-border::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    right: -8px;
+    bottom: -8px;
+    border: 1px solid rgba(139, 69, 19, 0.6);
+    border-radius: 15px;
+    background: 
+        linear-gradient(0deg, transparent 48%, rgba(139, 69, 19, 0.3) 50%, transparent 52%),
+        linear-gradient(90deg, transparent 48%, rgba(139, 69, 19, 0.3) 50%, transparent 52%);
+    background-size: 20px 20px;
+}
+
+.pluma-esquina {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    width: 120px;
+    height: 200px;
+    z-index: 10;
+    opacity: 0.8;
+    transform: rotate(15deg);
+    transition: all 0.3s ease;
+}
+
+.pluma-esquina:hover {
+    opacity: 1;
+    transform: rotate(15deg) scale(1.05);
+}
+
+.pluma-esquina svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(3px 3px 6px rgba(0, 0, 0, 0.4));
+}
+
+.sello-cera {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 130px;
+    height: 130px;
+    background: radial-gradient(circle, #8B0000 0%, #660000 70%, #330000 100%);
+    border-radius: 50%;
+    box-shadow: 
+        0 10px 30px rgba(139, 0, 0, 0.7),
+        inset 0 0 25px rgba(255, 255, 255, 0.1),
+        inset 0 -12px 25px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+    transition: all 0.4s ease;
+    border: 4px solid #4a0000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.sello-cera:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+    box-shadow: 
+        0 15px 40px rgba(139, 0, 0, 0.9),
+        inset 0 0 30px rgba(255, 255, 255, 0.2),
+        inset 0 -12px 25px rgba(0, 0, 0, 0.5);
+}
+
+.sello-texto {
+    color: #FFD700;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    line-height: 1.2;
+}
+
+.contenido-pergamino {
+    position: relative;
+    padding: 80px 60px;
+    z-index: 5;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1s ease;
+    text-align: center;
+}
+
+.contenido-pergamino.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.titulo-principal {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 44px;
+    font-weight: 700;
+    color: #8B4513;
+    text-align: center;
+    margin-bottom: 40px;
+    text-shadow: 
+        3px 3px 6px rgba(0, 0, 0, 0.4),
+        0 0 15px rgba(139, 69, 19, 0.6);
+    letter-spacing: 2px;
+}
+
+.texto-narrativo {
+    font-size: 18px;
+    line-height: 1.9;
+    color: #654321;
+    text-align: justify;
+    margin-bottom: 40px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+    text-indent: 2em;
+}
+
+.texto-narrativo::first-letter {
+    font-size: 80px;
+    float: left;
+    line-height: 65px;
+    padding-right: 10px;
+    margin-top: 6px;
+    font-family: 'Cinzel Decorative', serif;
+    color: #8B4513;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.4);
+}
+
+.typing-text {
+    border-right: 3px solid #8B4513;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 50% { border-color: #8B4513; }
+    51%, 100% { border-color: transparent; }
+}
+
+.espada-alejandro {
+    position: absolute;
+    bottom: 40px;
+    left: 30px;
+    width: 60px;
+    height: 220px;
+    opacity: 0;
+    transform: translateX(-30px) rotate(-15deg) scale(0.8);
+    animation: aparecerEspada 3s ease-out forwards;
+    animation-delay: 12s;
+    z-index: 8;
+}
+
+.espada-alejandro svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(3px 3px 8px rgba(0, 0, 0, 0.6));
+    transition: all 0.4s ease;
+}
+
+.espada-alejandro:hover {
+    transform: translateX(0) rotate(0deg) scale(1.1);
+}
+
+.espada-alejandro:hover svg {
+    filter: drop-shadow(4px 4px 12px rgba(255, 215, 0, 0.8));
+}
+
+@keyframes aparecerEspada {
+    0% {
+        opacity: 0;
+        transform: translateX(-50px) rotate(-25deg) scale(0.6);
+    }
+    60% {
+        opacity: 0.7;
+        transform: translateX(5px) rotate(-10deg) scale(0.95);
+    }
+    100% {
+        opacity: 0.9;
+        transform: translateX(0) rotate(-15deg) scale(0.9);
+    }
+}
+
+@media (max-width: 1024px) and (min-width: 769px) {
+    .pergamino-container {
+        max-width: 750px;
+        min-height: 950px;
+    }
+    
+    .contenido-pergamino {
+        padding: 70px 50px;
+    }
+    
+    .titulo-principal {
+        font-size: 40px;
+    }
+    
+    .texto-narrativo {
+        font-size: 17px;
+        line-height: 1.8;
+    }
+    
+    .espada-alejandro {
+        width: 55px;
+        height: 200px;
+        bottom: 50px;
+        left: 35px;
+    }
+    
+    .pluma-esquina {
+        width: 100px;
+        height: 170px;
+        top: 25px;
+        right: 30px;
+    }
+}
+
+@media (max-width: 768px) and (min-width: 481px) {
+    .pergamino-container {
+        max-width: 95%;
+        min-height: 900px;
+        margin: 15px auto;
+    }
+    
+    .contenido-pergamino {
+        padding: 60px 40px;
+    }
+    
+    .titulo-principal {
+        font-size: 36px;
+        margin-bottom: 30px;
+        letter-spacing: 1px;
+    }
+    
+    .texto-narrativo {
+        font-size: 16px;
+        line-height: 1.7;
+        text-indent: 1.5em;
+    }
+    
+    .texto-narrativo::first-letter {
+        font-size: 65px;
+        line-height: 55px;
+        padding-right: 8px;
+    }
+    
+    .pluma-esquina {
+        width: 90px;
+        height: 150px;
+        top: 20px;
+        right: 25px;
+    }
+    
+    .sello-cera {
+        width: 115px;
+        height: 115px;
+    }
+    
+    .sello-texto {
+        font-size: 13px;
+    }
+    
+    .espada-alejandro {
+        width: 50px;
+        height: 180px;
+        bottom: 45px;
+        left: 25px;
+    }
+    
+    .firma {
+        margin-right: 30px;
+        font-size: 15px;
+        margin-top: 50px;
+    }
+}
+
+@media (max-width: 480px) and (min-width: 376px) {
+    body {
+        padding: 10px;
+    }
+    
+    .pergamino-container {
+        max-width: 100%;
+        min-height: 850px;
+        margin: 5px auto;
+        border-radius: 12px;
+    }
+    
+    .contenido-pergamino {
+        padding: 50px 25px;
+    }
+    
+    .titulo-principal {
+        font-size: 30px;
+        margin-bottom: 25px;
+        letter-spacing: 1px;
+    }
+    
+    .texto-narrativo {
+        font-size: 15px;
+        line-height: 1.6;
+        text-indent: 1.2em;
+    }
+    
+    .texto-narrativo::first-letter {
+        font-size: 55px;
+        line-height: 45px;
+        padding-right: 6px;
+        margin-top: 2px;
+    }
+    
+    .pluma-esquina {
+        width: 75px;
+        height: 125px;
+        top: 15px;
+        right: 20px;
+    }
+    
+    .sello-cera {
+        width: 105px;
+        height: 105px;
+    }
+    
+    .sello-texto {
+        font-size: 12px;
+        line-height: 1.1;
+    }
+    
+    .espada-alejandro {
+        width: 45px;
+        height: 160px;
+        bottom: 35px;
+        left: 20px;
+    }
+    
+    .ornamento {
+        width: 150px;
+        height: 25px;
+        margin: 25px auto;
+    }
+    
+    .firma {
+        margin-right: 20px;
+        font-size: 14px;
+        margin-top: 40px;
+    }
+}
+
+@media (max-width: 375px) {
+    body {
+        padding: 8px;
+    }
+    
+    .pergamino-container {
+        max-width: 100%;
+        min-height: 800px;
+        margin: 0 auto;
+        border-radius: 10px;
+    }
+    
+    .pergamino-border {
+        top: 12px;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+    }
+    
+    .contenido-pergamino {
+        padding: 45px 20px;
+    }
+    
+    .titulo-principal {
+        font-size: 26px;
+        margin-bottom: 20px;
+        letter-spacing: 0.5px;
+    }
+    
+    .texto-narrativo {
+        font-size: 14px;
+        line-height: 1.5;
+        text-indent: 1em;
+    }
+    
+    .texto-narrativo::first-letter {
+        font-size: 48px;
+        line-height: 40px;
+        padding-right: 5px;
+        margin-top: 1px;
+    }
+    
+    .pluma-esquina {
+        width: 65px;
+        height: 110px;
+        top: 12px;
+        right: 15px;
+    }
+    
+    .sello-cera {
+        width: 95px;
+        height: 95px;
+    }
+    
+    .sello-texto {
+        font-size: 11px;
+        line-height: 1;
+    }
+    
+    .espada-alejandro {
+        width: 40px;
+        height: 140px;
+        bottom: 30px;
+        left: 15px;
+    }
+    
+    .ornamento {
+        width: 120px;
+        height: 20px;
+        margin: 20px auto;
+    }
+    
+    .firma {
+        margin-right: 15px;
+        font-size: 13px;
+        margin-top: 35px;
+    }
+}
+
+@media (max-width: 320px) {
+    .pergamino-container {
+        min-height: 750px;
+    }
+    
+    .contenido-pergamino {
+        padding: 40px 15px;
+    }
+    
+    .titulo-principal {
+        font-size: 24px;
+        margin-bottom: 18px;
+    }
+    
+    .texto-narrativo {
+        font-size: 13px;
+        line-height: 1.4;
+    }
+    
+    .texto-narrativo::first-letter {
+        font-size: 42px;
+        line-height: 35px;
+        padding-right: 4px;
+    }
+    
+    .espada-alejandro {
+        width: 35px;
+        height: 120px;
+        bottom: 25px;
+        left: 12px;
+    }
+    
+    .pluma-esquina {
+        width: 55px;
+        height: 95px;
+        top: 10px;
+        right: 12px;
+    }
+}
+
+@media (min-width: 1440px) {
+    .pergamino-container {
+        max-width: 950px;
+        min-height: 1100px;
+    }
+    
+    .contenido-pergamino {
+        padding: 90px 70px;
+    }
+    
+    .titulo-principal {
+        font-size: 48px;
+        margin-bottom: 50px;
+    }
+    
+    .texto-narrativo {
+        font-size: 19px;
+        line-height: 2;
+    }
+    
+    .texto-narrativo::first-letter {
+        font-size: 85px;
+        line-height: 70px;
+        padding-right: 12px;
+    }
+    
+    .espada-alejandro {
+        width: 70px;
+        height: 250px;
+        bottom: 60px;
+        left: 40px;
+    }
+    
+    .pluma-esquina {
+        width: 140px;
+        height: 220px;
+        top: 40px;
+        right: 50px;
+    }
+    
+    .sello-cera {
+        width: 140px;
+        height: 140px;
+    }
+    
+    .sello-texto {
+        font-size: 16px;
+    }
+}
+
+@media (min-width: 1920px) {
+    .pergamino-container {
+        max-width: 1100px;
+        min-height: 1200px;
+    }
+    
+    .espada-alejandro {
+        width: 80px;
+        height: 280px;
+        bottom: 80px;
+        left: 50px;
+    }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+    .pergamino-container {
+        min-height: 90vh;
+    }
+    
+    .contenido-pergamino {
+        padding: 30px 40px;
+    }
+    
+    .titulo-principal {
+        font-size: 28px;
+        margin-bottom: 20px;
+    }
+    
+    .texto-narrativo {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+    
+    .espada-alejandro {
+        width: 40px;
+        height: 140px;
+        bottom: 20px;
+    }
+    
+    .pluma-esquina {
+        width: 70px;
+        height: 120px;
+    }
+}
+
+@media (max-width: 1024px) and (min-width: 769px) {
+    .pergamino-container {
+        max-width: 750px;
+        min-height: 950px;
+    }
+    
+    .contenido-pergamino {
+        padding: 70px 50px;
+    }
+    
+    .titulo-principal {
+        font-size: 40px;
+    }
+    
+    .texto-narrativo {
+        font-size: 17px;
+        line-height: 1.8;
+    }
+    
+    .silueta-alejandro {
+        width: 150px;
+        height: 220px;
+        bottom: 50px;
+        left: 35px;
+    }
+    
+    .pluma-esquina {
+        width: 100px;
+        height: 170px;
+        top: 25px;
+        right: 30px;
+    }
+}
+
+@media (max-width: 768px) and (min-width: 481px) {
+    .pergamino-container {
+        max-width: 95%;
+        min-height: 900px;
+        margin: 15px auto;
+    }
+    
+    .contenido-pergamino {
+        padding: 60px 40px;
+    }
+    
+    .titulo-principal {
+        font-size: 36px;
+        margin-bottom: 30px;
+        letter-spacing: 1px;
+    }
+    
+    .texto-narrativo {
+        font-size: 16px;
+        line-height: 1.7;
+        text-indent: 1.5em;
+    }
+    
+    .texto-narrativo::first-letter {
+        font-size: 65px;
+        line-height: 55px;
+        padding-right: 8px;
+    }
+    
+    .pluma-esquina {
+        width: 90px;
+        height: 150px;
+        top: 20px;
+        right: 25px;
+    }
+    
+    .sello-cera {
+        width: 115px;
+        height: 115px;
+    }
+    
+    .sello-texto {
+        font-size: 13px;
+    }
+    
+    .silueta-alejandro {
+        width: 140px;
+        height: 210px;
+        bottom: 45px;
+        left: 25px;
+    }
+    
+    .firma {
+        margin-right: 30px;
+        font-size: 15px;
+        margin-top: 50px;
+    }
+}
+
+@media (max-width: 480px) and (min-width: 376px) {
+    body {
+        padding: 10px;
+    }
+    
+    .pergamino-container {
+        max-width: 100%;
+        min-height: 850px;
+        margin: 5px auto;
+        border-radius: 12px;
+    }
+    
+    .contenido-pergamino {
+        padding: 50px 25px;
+    }
+    
+    .titulo-principal {
+        font-size: 30px;
+        margin-bottom: 25px;
+        letter-spacing: 1px;
+    }
+    
+    .texto-narrativo {
+        font-size: 15px;
+        line-height: 1.6;
+        text-indent: 1.2em;
+    }
+    
+    .texto-narrativo::first-letter {
+        font-size: 55px;
+        line-height: 45px;
+        padding-right: 6px;
+        margin-top: 2px;
+    }
+    
+    .pluma-esquina {
+        width: 75px;
+        height: 125px;
+        top: 15px;
+        right: 20px;
+    }
+    
+    .sello-cera {
+        width: 105px;
+        height: 105px;
+    }
+    
+    .sello-texto {
+        font-size: 12px;
+        line-height: 1.1;
+    }
+    
+    .silueta-alejandro {
+        width: 120px;
+        height: 180px;
+        bottom: 35px;
+        left: 20px;
+    }
+    
+    .ornamento {
+        width: 150px;
+        height: 25px;
+        margin: 25px auto;
+    }
+    
+    .firma {
+        margin-right: 20px;
+        font-size: 14px;
+        margin-top: 40px;
+    }
+}
+
+@media (max-width: 375px) {
+    body {
+        padding: 8px;
+    }
+    
+    .pergamino-container {
+        max-width: 100%;
+        min-height: 800px;
+        margin: 0 auto;
+        border-radius: 10px;
+    }
+    
+    .pergamino-border {
+        top: 12px;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+    }
+    
+    .contenido-pergamino {
+        padding: 45px 20px;
+    }
+    
+    .titulo-principal {
+        font-size: 26px;
+        margin-bottom: 20px;
+        letter-spacing: 0.5px;
+    }
+    
+    .texto-narrativo {
+        font-size: 14px;
+        line-height: 1.5;
+        text-indent: 1em;
+    }
+    
+    .texto-narrativo::first-letter {
+        font-size: 48px;
+        line-height: 40px;
+        padding-right: 5px;
+        margin-top: 1px;
+    }
+    
+    .pluma-esquina {
+        width: 65px;
+        height: 110px;
+        top: 12px;
+        right: 15px;
+    }
+    
+    .sello-cera {
+        width: 95px;
+        height: 95px;
+    }
+    
+    .sello-texto {
+        font-size: 11px;
+        line-height: 1;
+    }
+    
+    .silueta-alejandro {
+        width: 100px;
+        height: 150px;
+        bottom: 30px;
+        left: 15px;
+    }
+    
+    .ornamento {
+        width: 120px;
+        height: 20px;
+        margin: 20px auto;
+    }
+    
+    .firma {
+        margin-right: 15px;
+        font-size: 13px;
+        margin-top: 35px;
+    }
+}
+
+@media (max-width: 320px) {
+    .pergamino-container {
+        min-height: 750px;
+    }
+    
+    .contenido-pergamino {
+        padding: 40px 15px;
+    }
+    
+    .titulo-principal {
+        font-size: 24px;
+        margin-bottom: 18px;
+    }
+    
+    .texto-narrativo {
+        font-size: 13px;
+        line-height: 1.4;
+    }
+    
+    .texto-narrativo::first-letter {
+        font-size: 42px;
+        line-height: 35px;
+        padding-right: 4px;
+    }
+    
+    .silueta-alejandro {
+        width: 85px;
+        height: 130px;
+        bottom: 25px;
+        left: 12px;
+    }
+    
+    .pluma-esquina {
+        width: 55px;
+        height: 95px;
+        top: 10px;
+        right: 12px;
+    }
+}
+
+@media (min-width: 1440px) {
+    .pergamino-container {
+        max-width: 950px;
+        min-height: 1100px;
+    }
+    
+    .contenido-pergamino {
+        padding: 90px 70px;
+    }
+    
+    .titulo-principal {
+        font-size: 48px;
+        margin-bottom: 50px;
+    }
+    
+    .texto-narrativo {
+        font-size: 19px;
+        line-height: 2;
+    }
+    
+    .texto-narrativo::first-letter {
+        font-size: 85px;
+        line-height: 70px;
+        padding-right: 12px;
+    }
+    
+    .silueta-alejandro {
+        width: 180px;
+        height: 270px;
+        bottom: 60px;
+        left: 40px;
+    }
+    
+    .pluma-esquina {
+        width: 140px;
+        height: 220px;
+        top: 40px;
+        right: 50px;
+    }
+    
+    .sello-cera {
+        width: 140px;
+        height: 140px;
+    }
+    
+    .sello-texto {
+        font-size: 16px;
+    }
+}
+
+@media (min-width: 1920px) {
+    .pergamino-container {
+        max-width: 1100px;
+        min-height: 1200px;
+    }
+    
+    .silueta-alejandro {
+        width: 200px;
+        height: 300px;
+        bottom: 80px;
+        left: 50px;
+    }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+    .pergamino-container {
+        min-height: 90vh;
+    }
+    
+    .contenido-pergamino {
+        padding: 30px 40px;
+    }
+    
+    .titulo-principal {
+        font-size: 28px;
+        margin-bottom: 20px;
+    }
+    
+    .texto-narrativo {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+    
+    .silueta-alejandro {
+        width: 100px;
+        height: 150px;
+        bottom: 20px;
+    }
+    
+    .pluma-esquina {
+        width: 70px;
+        height: 120px;
+    }
+}

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Pergamino de Magno</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="pergamino-container">
+        <div class="pergamino-border"></div>
+        <div class="pluma-esquina">
+            <svg viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="plumaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#8B4513;stop-opacity:1" />
+                        <stop offset="50%" style="stop-color:#A0522D;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#654321;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                <path d="M20 180 Q15 120 25 60 Q30 20 50 10 Q70 20 75 60 Q85 120 80 180 Z" 
+                      fill="url(#plumaGrad)" stroke="#654321" stroke-width="1"/>
+                <path d="M45 180 L50 195 L55 180 Z" fill="#C0C0C0" stroke="#808080"/>
+                <path d="M30 40 Q50 35 70 40" stroke="#654321" stroke-width="1" fill="none"/>
+                <path d="M25 80 Q50 75 75 80" stroke="#654321" stroke-width="1" fill="none"/>
+            </svg>
+        </div>
+
+        <div class="sello-cera" id="selloCera">
+            <div class="sello-texto">ABRIR<br>PERGAMINO</div>
+        </div>
+
+        <div class="contenido-pergamino" id="contenido">
+            <h1 class="titulo-principal">Alejandro III de Macedonia</h1>
+            <div class="ornamento"></div>
+            
+            <p class="texto-narrativo" id="textoNarrativo"></p>
+            
+            <div class="ornamento"></div>
+
+            <div class="silueta-alejandro">
+                <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="heroGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#1a0f08;stop-opacity:1" />
+                            <stop offset="50%" style="stop-color:#0d0704;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#000000;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+
+                    <path d="M85 140 Q75 130 75 115 Q76 100 85 95 Q100 90 115 95 Q124 100 125 115 Q125 130 115 140 Q100 145 85 140 Z" 
+                          fill="url(#heroGradient)"/>
+ 
+                    <circle cx="100" cy="75" r="18" fill="url(#heroGradient)"/>
+
+                    <path d="M82 65 Q100 50 118 65 Q115 60 100 55 Q85 60 82 65 Z" fill="url(#heroGradient)"/>
+                    <path d="M100 50 Q95 35 100 40 Q105 35 100 50" fill="url(#heroGradient)"/>
+                    <path d="M95 45 Q100 30 105 45" fill="url(#heroGradient)"/>
+                    
+                    <path d="M90 75 Q95 78 90 82" fill="none" stroke="url(#heroGradient)" stroke-width="1"/>
+  
+                    <path d="M115 100 Q130 85 145 70 Q150 65 155 70 Q150 75 145 80 Q130 95 125 110" 
+                          fill="url(#heroGradient)"/>
+
+                    <ellipse cx="150" cy="68" rx="6" ry="8" fill="url(#heroGradient)"/>
+
+                    <rect x="148" y="35" width="4" height="35" fill="url(#heroGradient)"/>
+                    <rect x="142" y="68" width="16" height="4" fill="url(#heroGradient)"/>
+                    <path d="M148 35 L150 25 L152 35 Z" fill="url(#heroGradient)"/>
+
+                    <path d="M85 105 Q70 100 65 110 Q70 115 75 118 Q85 120 90 115" 
+                          fill="url(#heroGradient)"/>
+  
+                    <ellipse cx="67" cy="112" rx="5" ry="6" fill="url(#heroGradient)"/>
+
+                    <ellipse cx="135" cy="85" rx="8" ry="4" fill="url(#heroGradient)" opacity="0.7"/>
+
+                    <path d="M90 130 Q100 125 110 130" stroke="url(#heroGradient)" stroke-width="2" fill="none" opacity="0.6"/>
+                    <path d="M88 125 Q100 120 112 125" stroke="url(#heroGradient)" stroke-width="1" fill="none" opacity="0.6"/>
+                    
+                    <rect x="80" y="140" width="40" height="8" fill="url(#heroGradient)"/>
+                    <rect x="85" y="142" width="6" height="4" fill="url(#heroGradient)" opacity="0.7"/>
+                    <rect x="95" y="142" width="6" height="4" fill="url(#heroGradient)" opacity="0.7"/>
+                    <rect x="105" y="142" width="6" height="4" fill="url(#heroGradient)" opacity="0.7"/>
+
+                    <path d="M85 148 Q80 160 82 180 Q85 200 88 220 Q90 240 85 260" 
+                          stroke="url(#heroGradient)" stroke-width="16" fill="none"/>
+                    
+                    <path d="M115 148 Q120 160 118 180 Q115 200 112 220 Q110 240 115 260" 
+                          stroke="url(#heroGradient)" stroke-width="16" fill="none"/>
+                    <ellipse cx="85" cy="265" rx="12" ry="6" fill="url(#heroGradient)"/>
+                    <ellipse cx="115" cy="265" rx="12" ry="6" fill="url(#heroGradient)"/>
+
+                    <path d="M75 120 Q50 130 45 150 Q48 170 55 165 Q65 155 70 145 Q75 135 80 125" 
+                          fill="url(#heroGradient)" opacity="0.8"/>
+                    <path d="M45 150 Q35 160 30 175 Q35 185 45 180 Q50 170 48 160" 
+                          fill="url(#heroGradient)" opacity="0.6"/>
+
+                    <path d="M50 145 Q40 155 45 165" stroke="url(#heroGradient)" stroke-width="1" fill="none" opacity="0.5"/>
+                    <path d="M55 140 Q45 150 50 160" stroke="url(#heroGradient)" stroke-width="1" fill="none" opacity="0.5"/>
+                    <path d="M88 105 Q100 100 112 105 Q108 110 100 108 Q92 110 88 105" 
+                          fill="none" stroke="url(#heroGradient)" stroke-width="2" opacity="0.6"/>
+                    
+                    <ellipse cx="100" cy="275" rx="25" ry="8" fill="url(#heroGradient)" opacity="0.3"/>
+                </svg>
+            </div>
+            
+            <div class="firma">~ Mr. Erick ~</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
